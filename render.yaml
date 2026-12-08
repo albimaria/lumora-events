@@ -1,0 +1,54 @@
+# Render Blueprint for the Lumora Events API (free plan).
+# In Render: New > Blueprint > pick this repository. Values marked "sync: false"
+# are asked for once in the dashboard (they are secrets or depend on your setup).
+services:
+  - type: web
+    name: lumora-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: >-
+      corepack enable &&
+      NODE_ENV=development pnpm install --frozen-lockfile --filter backend... &&
+      pnpm --filter backend build
+    # Applies pending migrations (never resets), seeds a brand-new database once, then starts the API.
+    startCommand: node apps/backend/scripts/start-hosted.mjs
+    healthCheckPath: /api/v1/updates
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Requests reach the API through Vercel's proxy and Render's load balancer.
+      - key: TRUST_PROXY
+        value: "2"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      # Database (TiDB Cloud Starter, free, MySQL-compatible): mysql://USER:PASSWORD@HOST:4000/event_management
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      # The website's address, e.g. https://lumora-events.vercel.app
+      - key: FRONTEND_URL
+        sync: false
+      # This API's own address, e.g. https://lumora-api.onrender.com
+      - key: PUBLIC_API_URL
+        sync: false
+      # Uploads must go to Cloudinary: the free server's disk is wiped on every redeploy.
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # First admin account, created on the first start only. Use a NEW strong password
+      # (not the local demo one; the seed refuses that in production).
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

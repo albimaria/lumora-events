@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: lumora-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-lumora_root_dev}
+      MYSQL_DATABASE: event_management
+      MYSQL_USER: lumora
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-lumora_dev_pw}
+    ports:
+      - "3307:3306"
+    volumes:
+      - lumora_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+volumes:
+  lumora_mysql:

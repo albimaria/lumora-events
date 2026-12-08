@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+apps/backend/uploads/
+.DS_Store
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+scratch-*.log
+
+# Generated / local tooling
+apps/backend/src/generated/
+*.tsbuildinfo
+.vercel/

@@ -1,0 +1,247 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  EDITOR
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+enum StorageProvider {
+  LOCAL
+  CLOUDINARY
+}
+
+model Admin {
+  id                 String        @id @default(cuid())
+  email              String        @unique
+  name               String
+  passwordHash       String
+  role               Role          @default(EDITOR)
+  mustChangePassword Boolean       @default(false)
+  lastLoginAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  activities         ActivityLog[]
+  blogs              Blog[]
+}
+
+model MediaAsset {
+  id           String          @id @default(cuid())
+  provider     StorageProvider
+  publicId     String          @db.VarChar(512)
+  url          String          @db.VarChar(1024)
+  mimeType     String          @db.VarChar(100)
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  durationSec  Float?
+  originalName String          @db.VarChar(255)
+  createdAt    DateTime        @default(now())
+
+  galleryMedia     GalleryItem[] @relation("GalleryMedia")
+  galleryThumbs    GalleryItem[] @relation("GalleryThumb")
+  blogFeatured     Blog[]        @relation("BlogFeatured")
+  blogOg           Blog[]        @relation("BlogOg")
+  eventImages      Event[]
+  serviceImages    Service[]
+}
+
+model GalleryCategory {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  slug      String        @unique
+  sortOrder Int           @default(0)
+  items     GalleryItem[]
+}
+
+model GalleryItem {
+  id             String           @id @default(cuid())
+  type           MediaType
+  title          String           @db.VarChar(160)
+  altText        String?          @db.VarChar(250)
+  caption        String?          @db.VarChar(300)
+  description    String?          @db.Text
+  seoTitle       String?          @db.VarChar(70)
+  seoDescription String?          @db.VarChar(170)
+  status         PublishStatus    @default(DRAFT)
+  publishedAt    DateTime?
+  sortOrder      Int              @default(0)
+  categoryId     String?
+  category       GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  mediaId        String
+  media          MediaAsset       @relation("GalleryMedia", fields: [mediaId], references: [id], onDelete: Restrict)
+  thumbnailId    String?
+  thumbnail      MediaAsset?      @relation("GalleryThumb", fields: [thumbnailId], references: [id], onDelete: SetNull)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([status, type])
+  @@index([categoryId])
+}
+
+model BlogCategory {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  blogs Blog[]
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String    @unique
+  slug  String    @unique
+  blogs BlogTag[]
+}
+
+model Blog {
+  id                String        @id @default(cuid())
+  title             String        @db.VarChar(160)
+  slug              String        @unique @db.VarChar(180)
+  authorName        String        @db.VarChar(100)
+  excerpt           String        @db.VarChar(300)
+  content           String        @db.LongText
+  metaTitle         String?       @db.VarChar(70)
+  metaDescription   String?       @db.VarChar(170)
+  focusKeyword      String?       @db.VarChar(80)
+  canonicalUrl      String?       @db.VarChar(500)
+  ogTitle           String?       @db.VarChar(100)
+  ogDescription     String?       @db.VarChar(200)
+  status            PublishStatus @default(DRAFT)
+  publishedAt       DateTime?
+  readingMinutes    Int           @default(1)
+  featuredImageId   String?
+  featuredImage     MediaAsset?   @relation("BlogFeatured", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  featuredImageAlt  String?       @db.VarChar(250)
+  ogImageId         String?
+  ogImage           MediaAsset?   @relation("BlogOg", fields: [ogImageId], references: [id], onDelete: SetNull)
+  categoryId        String?
+  category          BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdById       String?
+  createdBy         Admin?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  tags              BlogTag[]
+  redirects         SlugRedirect[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+}
+
+model BlogTag {
+  blogId String
+  tagId  String
+  blog   Blog   @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([blogId, tagId])
+  @@index([tagId])
+}
+
+model SlugRedirect {
+  id        String   @id @default(cuid())
+  fromSlug  String   @unique @db.VarChar(180)
+  blogId    String
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id          String        @id @default(cuid())
+  title       String        @db.VarChar(160)
+  slug        String        @unique @db.VarChar(180)
+  category    String        @db.VarChar(80)
+  summary     String        @db.VarChar(300)
+  description String        @db.Text
+  venue       String?       @db.VarChar(160)
+  eventDate   DateTime?
+  guestCount  Int?
+  featured    Boolean       @default(false)
+  status      PublishStatus @default(DRAFT)
+  imageId     String?
+  image       MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  imageUrl    String?       @db.VarChar(1024)
+  imageAlt    String?       @db.VarChar(250)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, featured])
+}
+
+model Service {
+  id          String        @id @default(cuid())
+  title       String        @db.VarChar(120)
+  slug        String        @unique @db.VarChar(140)
+  tagline     String        @db.VarChar(200)
+  description String        @db.Text
+  features    Json?
+  icon        String?       @db.VarChar(50)
+  status      PublishStatus @default(PUBLISHED)
+  imageId     String?
+  image       MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  imageUrl    String?       @db.VarChar(1024)
+  imageAlt    String?       @db.VarChar(250)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String    @db.VarChar(100)
+  email     String    @db.VarChar(160)
+  phone     String?   @db.VarChar(30)
+  subject   String    @db.VarChar(160)
+  message   String    @db.Text
+  isRead    Boolean   @default(false)
+  ipHash    String?   @db.VarChar(64)
+  createdAt DateTime  @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(80)
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model SeoSetting {
+  pageKey       String   @id @db.VarChar(40)
+  metaTitle     String   @db.VarChar(70)
+  metaDescription String @db.VarChar(170)
+  ogImageUrl    String?  @db.VarChar(1024)
+  noIndex       Boolean  @default(false)
+  updatedAt     DateTime @updatedAt
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  adminId    String?
+  admin      Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     String   @db.VarChar(40)
+  entityType String   @db.VarChar(40)
+  entityId   String?  @db.VarChar(40)
+  summary    String   @db.VarChar(255)
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

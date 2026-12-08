@@ -1,0 +1,311 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Lumora design tokens — deep ink, champagne gold, ivory.
+   ------------------------------------------------------------------ */
+@theme {
+  /*
+   * Colour tokens. Defaults below are the DARK theme (Obsidian Black & Gold);
+   * html.light overrides them further down (Ivory, Cream & Champagne Gold).
+   * Names are semantic by contrast, not literal: "ink-*" are surfaces (page → raised),
+   * "ivory" is primary text, "mist"/"haze" are secondary/tertiary text, and the gold
+   * scale runs from most contrast (100) to least (600) against the surface.
+   */
+  --color-page: #0a0a0b;
+  --color-ink-950: #0a0a0b;
+  --color-ink-900: #111113;
+  --color-ink-850: #161618;
+  --color-ink-800: #1c1c1f;
+  --color-ink-700: #27272b;
+  --color-ink-600: #3a3a40;
+  --color-plum: #1f1a12;
+
+  --color-gold-50: #fdf8ea;
+  --color-gold-100: #f7e9c4;
+  --color-gold-200: #eed89c;
+  --color-gold-300: #e3c06b;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #b8932b;
+  --color-gold-600: #8f7020;
+
+  --color-ivory: #f7f2e7;
+  --color-mist: #b8b2a5;
+  --color-haze: #807a6e;
+
+  /* Text on solid gold chips, and the primary button gradient. */
+  --color-on-gold: #0a0a0b;
+  --color-btn-a: #e3c06b;
+  --color-btn-b: #f2dfa8;
+  --color-btn-c: #c9a031;
+  --color-on-btn: #0a0a0b;
+  --color-glow: rgb(212 175 55 / 0.55);
+
+  /* Organic ink shapes behind editorial collages. */
+  --color-shape-a: #17171a;
+  --color-shape-b: #2a2417;
+  --color-paper: #0f0f11;
+
+  --color-success: #6fbf8e;
+  --color-danger: #e07a7a;
+  --color-warning: #e2b55c;
+
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --font-script: var(--font-pinyon), 'Pinyon Script', cursive;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-lux) both;
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-ink-950 text-ivory font-sans;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-ivory;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-300);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    font-weight: 500;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-gold-300;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-gold-400/70;
+  }
+  .text-gold-gradient {
+    background: linear-gradient(100deg, var(--color-gold-100) 0%, var(--color-gold-300) 35%, var(--color-gold-500) 60%, var(--color-gold-100) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline {
+    @apply border-white/[0.08];
+  }
+  .glass {
+    @apply border border-white/[0.08] bg-ink-900/60 backdrop-blur-xl;
+  }
+  .card-lux {
+    @apply rounded-2xl border border-white/[0.07] bg-gradient-to-b from-ink-800/80 to-ink-900/80;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--color-white) 3%, transparent), color-mix(in oklab, var(--color-white) 8%, transparent), color-mix(in oklab, var(--color-white) 3%, transparent));
+    background-size: 200% 100%;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Form controls (shared by public site and admin) */
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-mist;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-950/60 px-4 py-3 text-sm text-ivory placeholder:text-haze/70
+      transition outline-none focus:border-gold-400/70 focus:bg-ink-900 focus:ring-4 focus:ring-gold-400/10;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger/70 focus:ring-danger/10;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs text-danger;
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-haze;
+  }
+
+  /* Rich blog content */
+  .prose-lux {
+    @apply text-[1.05rem] leading-[1.85] text-ivory/85;
+  }
+  .prose-lux > * + * { @apply mt-5; }
+  .prose-lux h2 { @apply mt-12 text-3xl text-ivory sm:text-[2.1rem]; }
+  .prose-lux h3 { @apply mt-9 text-2xl text-ivory; }
+  .prose-lux h4 { @apply mt-8 text-xl text-ivory; }
+  .prose-lux a { @apply text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:decoration-gold-300; }
+  .prose-lux strong { @apply font-semibold text-ivory; }
+  .prose-lux ul { @apply list-disc space-y-2 pl-6 marker:text-gold-400; }
+  .prose-lux ol { @apply list-decimal space-y-2 pl-6 marker:text-gold-400; }
+  .prose-lux blockquote {
+    @apply my-10 border-l-2 border-gold-400 pl-6 font-display text-2xl italic leading-snug text-gold-100;
+  }
+  .prose-lux img, .prose-lux video, .prose-lux iframe {
+    @apply my-8 h-auto w-full rounded-2xl border border-white/10;
+  }
+  .prose-lux iframe { aspect-ratio: 16 / 9; }
+  .prose-lux figure img { @apply my-0; }
+  .prose-lux figure { @apply my-10; }
+  .prose-lux figcaption { @apply mt-3 text-center text-sm text-haze; }
+  .prose-lux hr { @apply my-12 border-white/10; }
+  .prose-lux code { @apply rounded bg-white/10 px-1.5 py-0.5 text-sm; }
+  .prose-lux pre { @apply overflow-x-auto rounded-xl bg-ink-800 p-4 text-sm; }
+}
+
+/* ---------- Light theme: Ivory, Cream & Champagne Gold ---------- */
+html.light {
+  color-scheme: light;
+  --color-page: #fbf8f1;
+  --color-ink-950: #fbf8f1; /* ivory page */
+  --color-ink-900: #f6efe1; /* cream */
+  --color-ink-850: #f2e9d6;
+  --color-ink-800: #ede2cb;
+  --color-ink-700: #e0d2b4;
+  --color-ink-600: #cdbb96;
+  --color-plum: #efe3cb;
+
+  /* Champagne gold, deepened at the high-contrast end so it stays legible on ivory. */
+  --color-gold-50: #fbf3e0;
+  --color-gold-100: #6b5120;
+  --color-gold-200: #7f6229;
+  --color-gold-300: #977535;
+  --color-gold-400: #b39152;
+  --color-gold-500: #cdb07a;
+  --color-gold-600: #e2cda3;
+
+  --color-ivory: #1f1a14; /* primary text: warm espresso */
+  --color-mist: #5b5144;
+  --color-haze: #8a7e6b;
+
+  --color-on-gold: #fffaf0;
+  --color-btn-a: #e6cf9c;
+  --color-btn-b: #f5e6c3;
+  --color-btn-c: #d2b074;
+  --color-on-btn: #2a2017;
+  --color-glow: rgb(184 148 82 / 0.45);
+
+  --color-shape-a: #1f1a14; /* black ink, as in an editorial print layout */
+  --color-shape-b: #e4d7bd; /* champagne paper */
+  --color-paper: #f4ecdd;
+
+  /* Subtle overlays written as white/5, border-white/10 … become warm dark tints. */
+  --color-white: #2a2017;
+
+  --color-success: #2f8656;
+  --color-danger: #b94141;
+  --color-warning: #9a6a12;
+}
+html.dark { color-scheme: dark; }
+
+html.light .card-lux {
+  background: linear-gradient(180deg, #fffdf8, #fbf5e9);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -28px rgb(80 60 20 / 0.35);
+}
+html.light .glass { background: rgb(255 252 245 / 0.75); }
+html.light .grain::after { opacity: 0.035; }
+
+/* Theme switch: crossfade colours briefly (skipped for reduced motion via the rule above). */
+html.theme-switching, html.theme-switching * {
+  transition: background-color 0.45s var(--ease-lux), border-color 0.45s var(--ease-lux), color 0.45s var(--ease-lux), fill 0.45s, stroke 0.45s !important;
+}
+
+/* ---------- Editorial redesign helpers ---------- */
+@layer components {
+  .font-script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  /* Script accent inside a serif heading: larger, gold, sits slightly lower. */
+  .script-accent {
+    font-family: var(--font-script); font-weight: 400; letter-spacing: 0;
+    font-size: 1.18em; line-height: 0.8; color: var(--color-gold-300);
+    padding: 0 0.06em; display: inline-block; transform: translateY(0.06em);
+  }
+  /* Glass pill (cinematic secondary button). */
+  .glass-pill {
+    @apply inline-flex h-13 items-center gap-3 rounded-full border px-7 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-ivory backdrop-blur-md transition duration-500;
+    border-color: color-mix(in oklab, var(--color-gold-300) 45%, transparent);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--color-white) 12%, transparent), color-mix(in oklab, var(--color-white) 3%, transparent));
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-white) 25%, transparent), 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  }
+  .glass-pill:hover { border-color: var(--color-gold-300); color: var(--color-gold-100); }
+  /* Photo frame used in collages: thin paper border and a deep shadow. */
+  .photo-frame {
+    @apply relative overflow-hidden;
+    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.65), 0 0 0 1px color-mix(in oklab, var(--color-white) 8%, transparent);
+  }
+  .paper-texture {
+    background-color: var(--color-paper);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to { transform: scale(1.18) translate3d(-2%, -1.5%, 0); }
+}
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* TipTap editor placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-haze);
+}
+.tiptap img.ProseMirror-selectednode,
+.tiptap video.ProseMirror-selectednode {
+  outline: 2px solid var(--color-gold-300);
+}

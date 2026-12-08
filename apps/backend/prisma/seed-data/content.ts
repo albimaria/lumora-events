@@ -1,0 +1,96 @@
+// Demo content for local development. Events are illustrative formats, not claims about real clients.
+export const services = [
+  { title: 'Wedding Planning', icon: 'Heart', image: 'wedding-fire-ritual.webp', imageAlt: 'Hands of a bride with mehendi beside the sacred fire during a wedding ritual',
+    tagline: 'Traditional rituals and modern celebrations, planned end to end.',
+    description: 'From engagement to reception, we coordinate venues, décor, catering, rituals and guest logistics so families can be present for every moment. We plan South Indian, North Indian, Christian and inter-cultural weddings, and multi-day destination celebrations.',
+    features: ['Full or partial planning', 'Ritual and muhurtham scheduling', 'Décor concept and styling', 'Guest travel and hospitality'] },
+  { title: 'Corporate Events', icon: 'Briefcase', image: 'corporate-keynote.webp', imageAlt: 'Speaker on stage presenting to a large seated audience',
+    tagline: 'Offsites, award nights and town halls that reflect your brand.',
+    description: 'We translate business goals into well-run events: staging, AV, registration, speaker management and hospitality, delivered to a minute-by-minute run-of-show.',
+    features: ['Run-of-show and stage management', 'AV, lighting and live streaming', 'Registration and badging', 'Branded environments'] },
+  { title: 'Birthday Celebrations', icon: 'Cake', image: 'heritage-birthday.webp', imageAlt: 'Tiered birthday cake on a candlelit dessert table in a courtyard',
+    tagline: 'Milestone birthdays with a sense of occasion.',
+    description: 'Intimate dinners or large parties for first birthdays, sixtieths and everything between — themed décor, entertainment, cake and dessert styling, and keepsakes.',
+    features: ['Theme and décor design', 'Entertainment booking', 'Cake and dessert tables', 'Photo and video'] },
+  { title: 'Private Parties', icon: 'GlassWater', image: 'rooftop-dinner-party.webp', imageAlt: 'Friends toasting at a candlelit rooftop dinner',
+    tagline: 'Anniversaries, rooftop suppers and evenings to remember.',
+    description: 'We create hosted experiences at homes, villas, rooftops and private dining rooms, handling menus, bar, lighting, music and service staff.',
+    features: ['Venue scouting', 'Menu and bar curation', 'Lighting and ambience', 'Service staff'] },
+  { title: 'Conferences', icon: 'Presentation', image: 'ballroom-conference.webp', imageAlt: 'Conference attendees facing a stage with a large LED screen',
+    tagline: 'Multi-track conferences with smooth logistics.',
+    description: 'Plenary and breakout planning, speaker coordination, exhibitor management and attendee experience for conferences of 100 to 2,000 delegates.',
+    features: ['Agenda and session planning', 'Speaker and delegate management', 'Exhibitor coordination', 'Hybrid and streaming'] },
+  { title: 'Product Launches', icon: 'Rocket', image: 'product-launch-stage.webp', imageAlt: 'Guests watching a lit reveal arch on a dark product launch stage',
+    tagline: 'Reveal moments designed to be shared.',
+    description: 'Concept, staging and choreography for launches and press events — the reveal, the demo zones and the content moments that carry your story online.',
+    features: ['Creative concept', 'Stage and reveal design', 'Press and influencer management', 'Content capture'] },
+  { title: 'Custom Event Planning', icon: 'Sparkles', image: 'chandelier-dinner-hall.webp', imageAlt: 'Banquet hall with crystal chandeliers and dressed round tables',
+    tagline: 'Have something different in mind? Let’s design it together.',
+    description: 'Cultural festivals, charity galas, school reunions, religious functions — if it brings people together, we can plan it. We start with your goals and design from there.',
+    features: ['Discovery workshop', 'Bespoke concept', 'Vendor sourcing', 'On-the-day coordination'] },
+];
+
+export const events = [
+  { title: 'Coastal Vows at Sunset', category: 'Wedding', image: 'seaside-ceremony.webp', imageAlt: 'Seaside ceremony with floral arch, white aisle and sea view', venue: 'Beachfront lawn, Puducherry', guestCount: 180, featured: true,
+    summary: 'A sunset ceremony by the sea with a floral arch, white aisle and a reception under the stars.',
+    description: 'An example of a coastal ceremony format we plan: a late-afternoon ceremony timed to the sunset, a cocktail hour on the lawn, and a seated dinner with live music. Planning covers wind-proof décor, sound, shaded seating and a covered backup.' },
+  { title: 'Heritage Courtyard Reception', category: 'Wedding', image: 'chrysanthemum-hall.webp', imageAlt: 'Hall with chrysanthemum garlands lit in warm orange light', venue: 'Heritage villa, White Town', guestCount: 250, featured: true,
+    summary: 'Hanging chrysanthemum installations and warm lighting transform a colonial courtyard.',
+    description: 'A reception concept built around suspended floral installations, warm amber lighting and a long-table dinner, staged in a restored heritage courtyard.' },
+  { title: 'Forward Leadership Summit', category: 'Conference', image: 'ballroom-conference.webp', imageAlt: 'Ballroom conference with large LED screen and seated delegates', venue: 'Hotel ballroom, Chennai', guestCount: 600, featured: true,
+    summary: 'A one-day leadership summit with keynote stage, breakout rooms and an evening networking dinner.',
+    description: 'A sample conference format: registration and badging, a keynote stage with LED backdrop, three breakout tracks, hosted lunch, and an evening networking dinner, all managed from a single run-of-show.' },
+  { title: 'Aurum Product Reveal', category: 'Product Launch', image: 'product-launch-stage.webp', imageAlt: 'Illuminated arch on a stage at a product launch evening', venue: 'Warehouse venue, Bengaluru', guestCount: 220, featured: false,
+    summary: 'A dramatic lit-arch reveal for press, partners and creators.',
+    description: 'A launch format centred on a single reveal moment: haze, a sculpted light arch and a timed music cue, followed by hands-on demo zones and content stations for creators.' },
+  { title: 'A Golden Sixtieth', category: 'Birthday', image: 'heritage-birthday.webp', imageAlt: 'Birthday cake on a candlelit table with marigolds', venue: 'Private courtyard, Auroville Road', guestCount: 90, featured: false,
+    summary: 'A courtyard birthday supper with marigolds, brass lamps and a five-tier cake.',
+    description: 'An intimate milestone birthday format: courtyard supper, live instrumental music, a memory book collected from guests, and a dessert table styled in white and gold.' },
+  { title: 'Rooftop Supper Club', category: 'Private Party', image: 'rooftop-dinner-party.webp', imageAlt: 'Candlelit rooftop dinner with guests toasting at dusk', venue: 'Rooftop terrace, Promenade', guestCount: 24, featured: false,
+    summary: 'A candlelit long-table dinner above the sea for a close circle of friends.',
+    description: 'A private dinner format with a chef’s tasting menu, signature cocktails, string lights and a curated playlist, planned with a wind plan for candles and linens.' },
+];
+
+export const galleryCategories = ['Weddings', 'Corporate', 'Celebrations', 'Décor'];
+
+export const gallerySeeds = [
+  { file: 'floral-arch-aisle.webp', category: 'Weddings', title: 'Floral arches aisle', alt: 'Glowing floral arches lining a wedding aisle in a dark hall', caption: 'Illuminated floral arches frame the walk to the stage.' },
+  { file: 'indian-wedding-hands.webp', category: 'Weddings', title: 'Joined hands ritual', alt: 'Hands of an Indian bride and groom joined during a wedding ritual', caption: 'A quiet moment during the ceremony.' },
+  { file: 'wedding-fire-ritual.webp', category: 'Weddings', title: 'Sacred fire', alt: 'Bride’s hands with mehendi near the sacred fire', caption: 'Rituals around the sacred fire.' },
+  { file: 'seaside-ceremony.webp', category: 'Weddings', title: 'Seaside ceremony', alt: 'Floral arch and white aisle set up beside the sea', caption: 'A ceremony set facing the water.' },
+  { file: 'couple-ocean-shore.webp', category: 'Weddings', title: 'Shoreline portrait', alt: 'Couple in wedding attire walking along the shore', caption: 'After the ceremony, a walk by the sea.' },
+  { file: 'chandelier-dinner-hall.webp', category: 'Décor', title: 'Chandelier ballroom', alt: 'Ballroom with crystal chandeliers and dressed banquet tables', caption: 'Banquet styling under crystal chandeliers.' },
+  { file: 'candlelit-head-table.webp', category: 'Décor', title: 'Head table florals', alt: 'Head table decorated with flowers and candles before a draped backdrop', caption: 'Soft florals and candlelight for the head table.' },
+  { file: 'wedding-tent-banquet.webp', category: 'Décor', title: 'Banquet tent', alt: 'Banquet tent with draped ceiling and floral chandelier', caption: 'A draped tent turns a lawn into a ballroom.' },
+  { file: 'chrysanthemum-hall.webp', category: 'Décor', title: 'Chrysanthemum installation', alt: 'Chrysanthemum garlands lit in warm orange light', caption: 'Suspended floral installations.' },
+  { file: 'corporate-keynote.webp', category: 'Corporate', title: 'Keynote session', alt: 'Speaker presenting to a seated audience under blue stage light', caption: 'Keynote staging and lighting.' },
+  { file: 'ballroom-conference.webp', category: 'Corporate', title: 'Leadership summit', alt: 'Conference audience facing an LED screen in a ballroom', caption: 'Ballroom conference set-up.' },
+  { file: 'product-launch-stage.webp', category: 'Corporate', title: 'Launch reveal arch', alt: 'Illuminated arch on stage at a product launch', caption: 'The reveal moment.' },
+  { file: 'heritage-birthday.webp', category: 'Celebrations', title: 'Courtyard birthday', alt: 'Tiered birthday cake on a candlelit dessert table', caption: 'A milestone birthday in a heritage courtyard.' },
+  { file: 'rooftop-dinner-party.webp', category: 'Celebrations', title: 'Rooftop supper', alt: 'Guests toasting at a candlelit rooftop dinner', caption: 'Rooftop dinner at dusk.' },
+];
+
+export const seoPages: Record<string, { metaTitle: string; metaDescription: string }> = {
+  home: { metaTitle: 'Lumora Events | Luxury Wedding & Event Planners', metaDescription: 'Lumora Events plans weddings, corporate events, conferences and private celebrations across South India, with design-led décor and calm, detailed coordination.' },
+  about: { metaTitle: 'About Lumora Events | Our Story, Team & Values', metaDescription: 'Meet the planners behind Lumora Events: our mission, values and approach to designing weddings and events that feel personal and run smoothly.' },
+  services: { metaTitle: 'Event Planning Services | Weddings, Corporate & More', metaDescription: 'Wedding planning, corporate events, conferences, product launches, birthdays and private parties. Explore Lumora Events services and what each includes.' },
+  events: { metaTitle: 'Events Portfolio | Weddings, Conferences & Launches', metaDescription: 'Explore event formats we design: coastal weddings, heritage receptions, leadership summits, product reveals and private celebrations.' },
+  gallery: { metaTitle: 'Event Gallery | Photos & Videos | Lumora Events', metaDescription: 'Browse photos and videos of wedding décor, ceremonies, corporate stages and celebrations designed by Lumora Events.' },
+  blog: { metaTitle: 'Event Planning Blog | Tips & Ideas | Lumora Events', metaDescription: 'Practical guides on wedding planning, corporate events, venues and celebrations from the Lumora Events planning team.' },
+  contact: { metaTitle: 'Contact Lumora Events | Plan Your Event With Us', metaDescription: 'Tell us about your wedding, corporate event or celebration. Contact Lumora Events for a consultation and a tailored proposal.' },
+};
+
+export const siteSettings = {
+  siteName: 'Lumora Events',
+  tagline: 'Weddings and events, designed with light.',
+  contactEmail: 'hello@lumora-events.example',
+  contactPhone: '+91 00000 00000',
+  address: 'Demo address — White Town, Puducherry 605001',
+  officeHours: 'Mon–Sat, 10:00–19:00',
+  social: {
+    instagram: 'https://instagram.com/',
+    facebook: 'https://facebook.com/',
+    linkedin: 'https://linkedin.com/',
+    youtube: 'https://youtube.com/',
+  },
+};
