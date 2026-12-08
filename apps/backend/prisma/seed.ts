@@ -34,13 +34,53 @@ const API = process.env.PUBLIC_API_URL ?? 'http://localhost:4000';
 const slug = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
 
+type UploadResult = { public_id: string; secure_url: string; bytes: number; width?: number; height?: number };
+type CloudinaryUtils = {
+  build_upload_params(options: object): Record<string, unknown>;
+  sign_request(params: Record<string, unknown>, options: object): Record<string, unknown>;
+  api_url(action: string, options: object): string;
+};
+
+/**
+ * Signed upload, built and signed exactly as `cloudinary.uploader.upload` does, but sent here so
+ * that an error response can be read. (SDK 2.11 discards the body of a 403 and never exposes
+ * headers.) One request, no retries. Logs never include the API key, secret, signature or the
+ * signed parameters.
+ */
+async function signedUpload(file: string, options: { folder: string; public_id: string; resource_type: 'image'; overwrite: false }): Promise<UploadResult> {
+  const utils = cloudinary.utils as unknown as CloudinaryUtils;
+  const params = utils.sign_request(utils.build_upload_params(options), {});
+  const form = new FormData();
+  for (const [key, value] of Object.entries(params)) form.append(key, String(value));
+  form.append('file', new Blob([readFileSync(join(IMAGES, file))], { type: 'image/webp' }), file);
+
+  const res = await fetch(utils.api_url('upload', { resource_type: options.resource_type }), { method: 'POST', body: form });
+  const text = await res.text();
+  if (res.ok) return JSON.parse(text) as UploadResult;
+
+  // Never echo credentials, even if the response happened to contain them.
+  const secrets = [process.env.CLOUDINARY_API_KEY, process.env.CLOUDINARY_API_SECRET, String(params.signature ?? '')].filter((v): v is string => Boolean(v && v.length >= 4));
+  const redact = (v: string) => secrets.reduce((out, x) => out.split(x).join('[redacted]'), v).slice(0, 500);
+  let message = '';
+  try {
+    message = (JSON.parse(text) as { error?: { message?: string } }).error?.message ?? '';
+  } catch {
+    message = `non-JSON response: ${text}`;
+  }
+  const headers = [...res.headers.entries()].filter(([name]) => name === 'x-cld-error' || name.includes('request-id')).map(([name, value]) => `${name}=${redact(value)}`);
+  throw new Error(
+    `Cloudinary upload failed for starter image "${file}" (cloud "${process.env.CLOUDINARY_CLOUD_NAME}"): HTTP ${res.status} ${res.statusText}` +
+      `; message: ${redact(message) || '(none)'}; headers: ${headers.join(', ') || '(none)'}`,
+  );
+}
+
 async function mediaFromFile(file: string) {
   const publicId = `seed-${file}`;
   const existing = await prisma.mediaAsset.findFirst({ where: { publicId: { in: [publicId, `lumora/${publicId.replace(/\.webp$/, '')}`] } } });
   if (existing) return existing;
   const dim = imageSize(readFileSync(join(IMAGES, file)));
   if (useCloudinary) {
-    const up = await cloudinary.uploader.upload(join(IMAGES, file), { folder: 'lumora', public_id: publicId.replace(/\.webp$/, ''), resource_type: 'image', overwrite: false });
+    const up = await signedUpload(file, { folder: 'lumora', public_id: publicId.replace(/\.webp$/, ''), resource_type: 'image', overwrite: false });
     return prisma.mediaAsset.create({
       data: {
         provider: 'CLOUDINARY', publicId: up.public_id, url: up.secure_url, mimeType: 'image/webp',
