@@ -1,3 +1,7 @@
+# Fixed names, so the database is found whatever this folder is called
+# (the project was first created in a folder named "project").
+name: project
+
 services:
   mysql:
     image: mysql:8.4
@@ -18,3 +22,4 @@ services:
       retries: 20
 volumes:
   lumora_mysql:
+    name: project_lumora_mysql
